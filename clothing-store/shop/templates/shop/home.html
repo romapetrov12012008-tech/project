@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная - Магазин одежды{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h2>Добро пожаловать в Fashion Store</h2>
+        <p>Стильная одежда для каждого дня</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary">Смотреть коллекцию</a>
+    </div>
+
+    <section class="featured-products">
+        <h3>Популярные товары</h3>
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.slug %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                        <h4>{{ product.name }}</h4>
+                        <p class="price">{{ product.price }} ₽</p>
+                    </a>
+                </div>
+            {% empty %}
+                <p>Товары скоро появятся</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
